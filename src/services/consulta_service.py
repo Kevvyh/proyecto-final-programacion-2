@@ -5,9 +5,13 @@ from src.database.conexion import engine
 from src.database.modelos import ESTADO_ACTIVO, Arriendo, Categoria, Equipo
 
 def equipos_disponibles():
-    with Session(engine) as sessio:
-        consulta = select(Equipo).where(Equipo.stock_disponible > 0).order_by(Equipo.nombre)
-        return [e.a_dict() for e in session.scalars(consulta)]
+    with Session(engine) as session:
+        consulta = (
+            select(Equipo)
+            .where(Equipo.stock_disponible > 0)
+            .order_by(Equipo.nombre)
+        )
+        return [equipo.a_dict() for equipo in session.scalars(consulta)]
 
 def arriendos_activos():
     with Session(engine) as session:
@@ -15,18 +19,20 @@ def arriendos_activos():
         return [a.a_dict() for a in session.scalars(consulta)]
 
 
-def historial_arriendos(clientes_id=None):
+def historial_arriendos(cliente_id=None):
     with Session(engine) as session:
         consulta = select(Arriendo).order_by(Arriendo.id.desc())
+
         if cliente_id is not None:
             consulta = consulta.where(Arriendo.cliente_id == cliente_id)
-        return [a.a_dict() for a in session.scalars(consulta)]
+
+        return [arriendo.a_dict() for arriendo in session.scalars(consulta)]
 
 def arriendos_por_categoria():
     with Session(engine) as session:
         total = func.count(Arriendo.id)
         consulta = (
-            elect(Categoria.nombre, total)
+            select(Categoria.nombre, total)
             .select_from(Categoria)
             .outerjoin(Equipo, Equipo.categoria_id == Categoria.id)
             .outerjoin(Arriendo, Arriendo.equipo_id == Equipo.id)
