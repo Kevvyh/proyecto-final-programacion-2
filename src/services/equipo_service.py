@@ -6,19 +6,19 @@ from src.database.modelos import Arriendo, Categoria, Equipo
 from src.factory.equipo_factory import obtener_creador
 from src.utils.validaciones import ErrorNegocio, a_decimal, a_entero, texto_obligatorio
 
-def validar_datos(session, nombre, categoria_id, precio_diario, stock_total):
+def _validar_datos(session, nombre, categoria_id, precio_diario, stock_total):
     nombre = texto_obligatorio(nombre, "Nombre")
     if categoria_id in (None, ""):
-        raise ErrorNegocio("Debe seleccionar una categoria")
-    categoria_id = a_entero(categoria_id, "Categoria")
+        raise ErrorNegocio("Debe seleccionar una categoría.")
+    categoria_id = a_entero(categoria_id, "Categoría")
     if session.get(Categoria, categoria_id) is None:
-        raise ErrorNegocio("La categoria seleccionada no existe")
+        raise ErrorNegocio("La categoría seleccionada no existe.")
     precio = a_decimal(precio_diario, "Precio diario")
     if precio <= 0:
-        raise ErrorNegocio("El precio diario debe ser mayor que 0")
+        raise ErrorNegocio("El precio diario debe ser mayor que 0.")
     total = a_entero(stock_total, "Stock total")
     if total < 0:
-        raise ErrorNegocio("El stock total no puede ser negativo")
+        raise ErrorNegocio("El stock total no puede ser negativo.")
     return nombre, categoria_id, precio, total
 
 def listar_equipos(solo_disponibles=False):
@@ -30,7 +30,7 @@ def listar_equipos(solo_disponibles=False):
 
 def crear_equipo(nombre, categoria_id, precio_diario, stock_total, tipo="GENERAL"):
     with Session(engine) as session:
-        nombre, categoria_id, precio, total, total = validar_datos(session, nombre, categoria_id, precio_diario, stock_total)
+        nombre, categoria_id, precio, total = _validar_datos(session, nombre, categoria_id, precio_diario, stock_total)
         equipo = obtener_creador(tipo).crear_modelo(nombre, categoria_id, precio, total)
         session.add(equipo)
         confirmar_cambios(session)
