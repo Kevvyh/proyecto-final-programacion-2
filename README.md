@@ -135,9 +135,6 @@ Para probarlo a mano en la interfaz: pestaña **Categorías** → **Equipos** (s
 
 ## Capturas
 
-> Reemplazar con las capturas reales (carpeta `capturas/`). Los gráficos se pueden exportar con
-> `python -c "from src.graficos import graficos; graficos.guardar_graficos_png()"`.
-
 - ![Categorías](capturas/categorias.png)
 - ![Equipos](capturas/equipos.png)
 - ![Clientes](capturas/clientes.png)
