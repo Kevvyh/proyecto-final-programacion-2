@@ -10,7 +10,7 @@ def registrar_arriendo(equipo_id, cliente_id, fecha_inicio,
                        fecha_fin_prevista, cantidad):
     cantidad = a_entero(cantidad, "Cantidad")
     if cantidad <= 0:
-        raise ErrorNegocio("La cantidad debe ser mayir que 0")
+        raise ErrorNegocio("La cantidad debe ser mayor que 0")
     inicio = a_fecha(fecha_inicio, "Fecha de inicio")
     fin = a_fecha(fecha_fin_prevista, "Fecha de termino prevista")
     if fin < inicio:
@@ -25,7 +25,7 @@ def registrar_arriendo(equipo_id, cliente_id, fecha_inicio,
             raise ErrorNegocio("El cliente seleccionado no existe")
         if cantidad > equipo.stock_disponible:
             raise ErrorNegocio(
-                f"Stock insuficiente: se piden {cantidad} unidad(es) de {equipo.nombre}."
+                f"Stock insuficiente: se piden {cantidad} unidad(es) de {equipo.nombre}. "
                 f"Solo hay {equipo.stock_disponible} disponible(s)"
             )
 

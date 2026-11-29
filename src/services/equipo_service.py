@@ -41,7 +41,7 @@ def actualizar_equipo(equipo_id, nombre, categoria_id, precio_diario, stock_tota
         equipo = session.get(Equipo, equipo_id)
         if equipo is None:
             raise ErrorNegocio("El equipo seleccionado ya no existe")
-        nombre, categoria_id, precio, total = validar_datos(session, nombre, categoria_id, precio_diario, stock_total)
+        nombre, categoria_id, precio, total = _validar_datos(session, nombre, categoria_id, precio_diario, stock_total)
 
         #unidades de arriendo activos, se conservan al cambiar el stocktotal
         en_arriendo = equipo.stock_total - equipo.stock_disponible

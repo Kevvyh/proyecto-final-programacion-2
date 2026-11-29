@@ -32,7 +32,7 @@ def confirmar_cambios(session):
     except IntegrityError as error:
         session.rollback()
         raise ErrorNegocio(
-            "No se pudo guardar: los datos chocan con una restricción de la base de datos"
+            "No se pudo guardar: los datos chocan con una restricción de la base de datos "
             "(dato duplicado o registro vinculado)"
         ) from error
     
