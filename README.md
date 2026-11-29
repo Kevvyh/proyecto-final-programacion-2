@@ -40,7 +40,7 @@ python main.py
 ## Estructura del proyecto
 
 ```
-proyecto_arriendos/
+proyecto-final-programacion-2/
 ├── main.py                      # Punto de entrada
 ├── datos_demo.py                # Datos de ejemplo (opcional)
 ├── requirements.txt
@@ -153,8 +153,6 @@ Para probarlo a mano en la interfaz: pestaña **Categorías** → **Equipos** (s
 Ambos se generan con consultas SQLAlchemy a la BD (`src/services/consulta_service.py`) y cuentan **operaciones de arriendo**, no unidades.
 
 ## Fuentes consultadas
-
-> Dejar solo las que realmente se usaron.
 
 - SQLAlchemy 2.0 Documentation: https://docs.sqlalchemy.org/en/20/
 - Python – tkinter: https://docs.python.org/3/library/tkinter.html
